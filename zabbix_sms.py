@@ -150,7 +150,8 @@ def main(argv):
         return 2
     sendto, subject, message = argv[1], argv[2], argv[3]
 
-    parser = configparser.ConfigParser()
+    # No interpolation: passwords and API keys may contain "%".
+    parser = configparser.ConfigParser(interpolation=None)
     if not parser.read(CONF_PATH, encoding="utf-8"):
         print("config not found: %s" % CONF_PATH, file=sys.stderr)
         return 2
