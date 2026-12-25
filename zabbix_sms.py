@@ -2,7 +2,7 @@
 """
 zabbix_sms.py - Send Zabbix alerts as SMS through Iranian SMS gateways.
 
-Supported providers: melipayamak, kavenegar, smsir
+Supported providers: melipayamak, kavenegar, smsir, farazsms
 No third-party packages: Python 3.6+ standard library only.
 
 Zabbix media type (type: Script), script parameters in this order:
@@ -137,10 +137,31 @@ def send_smsir(cfg, mobile, text):
     return ok, out
 
 
+def send_farazsms(cfg, mobile, text):
+    data = {
+        "text": text,
+        "recipients": [mobile],
+        "line_number": cfg["line_number"],
+        "number_format": "english",
+    }
+    status, out = http_post(
+        "https://api.farazsms.com/ws/v1/sms/simple",
+        data,
+        headers={"Api-Key": cfg["api_key"]},
+        as_json=True,
+    )
+    try:
+        ok = json.loads(out).get("status") == "success"
+    except ValueError:
+        ok = False
+    return ok, out
+
+
 PROVIDERS = {
     "melipayamak": send_melipayamak,
     "kavenegar": send_kavenegar,
     "smsir": send_smsir,
+    "farazsms": send_farazsms,
 }
 
 

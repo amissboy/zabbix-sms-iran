@@ -1,7 +1,7 @@
 # zabbix-sms-iran
 
 Send **Zabbix** problem/recovery alerts as **SMS** through Iranian gateways:
-**Melipayamak (ملی پیامک)**, **Kavenegar (کاوه نگار)** and **SMS.ir**.
+**Melipayamak (ملی پیامک)**, **Kavenegar (کاوه نگار)**, **SMS.ir** and **Faraz SMS (فراز اس‌ام‌اس)**.
 
 - One small Python 3 script, standard library only (no `pip install`)
 - Works with Zabbix 5.4, 6.0 LTS, 6.4 and 7.x (media type *Script*)
@@ -9,7 +9,7 @@ Send **Zabbix** problem/recovery alerts as **SMS** through Iranian gateways:
 - Accepts `+98`, `0098`, `98` and Persian digits (`۰۹۱۲...`)
 - Exit code ≠ 0 on failure, so Zabbix shows the error and retries
 
-> ارسال هشدارهای زبیکس با پیامک از طریق سامانه‌های پیامک ایرانی (ملی پیامک، کاوه‌نگار، SMS.ir). [راهنمای فارسی پایین صفحه](#راهنمای-فارسی)
+> ارسال هشدارهای زبیکس با پیامک از طریق سامانه‌های پیامک ایرانی (ملی پیامک، کاوه‌نگار، SMS.ir، فراز اس‌ام‌اس). [راهنمای فارسی پایین صفحه](#راهنمای-فارسی)
 
 ## Install
 
@@ -57,6 +57,7 @@ sudo -u zabbix /usr/lib/zabbix/alertscripts/zabbix_sms.py 09120000000 "Test from
 | `melipayamak` | `username`, `password`, and `from` (dedicated line) **or** `body_id` (pattern on service line) | `rest.payamak-panel.com/api/SendSMS/SendSMS` / `BaseServiceNumber` |
 | `kavenegar` | `api_key`, optional `sender` | `api.kavenegar.com/v1/{key}/sms/send.json` |
 | `smsir` | `api_key`, `line_number` | `api.sms.ir/v1/send/bulk` |
+| `farazsms` | `api_key`, `line_number` | `api.farazsms.com/ws/v1/sms/simple` |
 
 **Melipayamak pattern mode:** on the service (shared) line only approved patterns can be sent.
 Create a pattern with one variable, e.g. `هشدار زبیکس: {0}`, and put its code in `body_id`.
@@ -68,13 +69,14 @@ A different config path can be set with the environment variable `ZBX_SMS_CONF`.
 - `config not found` → path or permissions of `/etc/zabbix/zabbix_sms.ini` (user `zabbix` must read it).
 - Alert stays *In progress / Failed* → check **Reports → Action log**; the script's stderr is shown there.
 - Melipayamak `RetStatus` ≠ 1 → wrong credentials, no credit, or text not matching the pattern.
+- Faraz SMS `status` ≠ `success` → wrong `Api-Key`, no credit, or invalid `line_number`.
 - The server has no internet access → allow outbound HTTPS to the provider's API host.
 
 ---
 
 ## راهنمای فارسی
 
-این اسکریپت هشدارهای زبیکس را از طریق سامانه‌ی پیامک ایرانی به موبایل مدیران شبکه می‌فرستد.
+این اسکریپت هشدارهای زبیکس را از طریق سامانه‌ی پیامک ایرانی (ملی پیامک، کاوه‌نگار، SMS.ir و فراز اس‌ام‌اس) به موبایل مدیران شبکه می‌فرستد.
 
 ۱. فایل `zabbix_sms.py` را در مسیر AlertScriptsPath (معمولاً `/usr/lib/zabbix/alertscripts`) کپی و قابل اجرا کنید.
 ۲. فایل تنظیمات را در `/etc/zabbix/zabbix_sms.ini` بسازید، سامانه (`provider`) و اطلاعات API را وارد کنید.

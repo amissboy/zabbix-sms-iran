@@ -2,7 +2,7 @@
 #   chown root:zabbix /etc/zabbix/zabbix_sms.ini && chmod 640 /etc/zabbix/zabbix_sms.ini
 
 [general]
-# melipayamak | kavenegar | smsir
+# melipayamak | kavenegar | smsir | farazsms
 provider = melipayamak
 # subject  -> only {ALERT.SUBJECT} (recommended: short and cheap)
 # message  -> only {ALERT.MESSAGE}
@@ -27,3 +27,7 @@ sender =
 [smsir]
 api_key = your-sms.ir-api-key
 line_number = 30007732000000
+
+[farazsms]
+api_key = your-farazsms-api-key
+line_number = 90008361
